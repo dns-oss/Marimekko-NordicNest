@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nordic Nest Stockist Performance Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Base styling using the provided dark theme and Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark gray overall background */
+            color: #d1d5db; /* Light gray text for readability */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        /* Main report card container */
+        .report-container {
+            width: 100%;
+            max-width: 1000px;
+            background-color: #1f2937; /* Slightly lighter gray for card background */
+            border-radius: 12px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+            padding: 30px;
+        }
+
+        /* Header styling */
+        .report-header {
+            background-color: #2563eb; /* Medium blue accent color */
+            padding: 20px 30px;
+            margin: -30px -30px 30px -30px;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        .report-header h1 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        /* Section styling */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            font-size: 1.4rem;
+            color: #9ca3af; /* A slightly lighter gray for section headers */
+            border-bottom: 1px solid #374151; /* Subtle divider */
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Key Metrics Table */
+        .key-metrics table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .key-metrics th, .key-metrics td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #374151;
+        }
+
+        .key-metrics th {
+            background-color: #374151; /* Darker header for tables */
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        /* Color classes for data */
+        .positive {
+            color: #4ade80; /* Text green-400 */
+            font-weight: 500;
+        }
+
+        .negative {
+            color: #f87171; /* Text red-400 */
+            font-weight: 500;
+        }
+
+        .highlight {
+            color: #e5e7eb; /* Off-white for strong emphasis */
+            font-weight: 600;
+        }
+
+        /* Category Performance Table */
+        .category-table table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 6px;
+            overflow: hidden; /* Ensures rounded corners on children */
+        }
+
+        .category-table th {
+            background-color: #374151;
+            color: #ffffff;
+            padding: 12px 15px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .category-table td {
+            padding: 12px 15px;
+            background-color: #1f2937;
+        }
+
+        .category-table tr:nth-child(even) td {
+            background-color: #2c3543; /* Alternating row color */
+        }
+        
+        /* Product Distribution Table */
+        .distribution-table table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 6px;
+            overflow: hidden;
+            text-align: right;
+        }
+
+        .distribution-table th {
+            background-color: #374151;
+            color: #ffffff;
+            padding: 12px 15px;
+            font-weight: 600;
+            text-align: left;
+        }
+        
+        .distribution-table th:nth-child(2),
+        .distribution-table th:nth-child(3) {
+            text-align: center;
+        }
+
+        .distribution-table td {
+            padding: 12px 15px;
+            background-color: #1f2937;
+            text-align: right;
+        }
+        
+        .distribution-table td:first-child {
+            text-align: left;
+        }
+
+        .distribution-table tr:nth-child(even) td {
+            background-color: #2c3543;
+        }
+        
+        .distribution-table .percentage {
+            color: #4ade80; /* Green for stock availability percentages */
+        }
+
+        /* Lists */
+        .list-style {
+            padding-left: 20px;
+            list-style-type: none;
+        }
+
+        .list-style li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .list-style li::before {
+            content: '•';
+            color: #2563eb;
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+        
+        /* Footer/CTA Section */
+        .cta-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cta-section h3 {
+            font-size: 1.2rem;
+            color: #9ca3af;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .button {
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .blue-button {
+            background-color: #2563eb; /* Medium blue */
+            color: #ffffff;
+        }
+
+        .blue-button:hover {
+            background-color: #1d4ed8;
+        }
+        
+        .download-button-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .download-button {
+            background-color: #4b5563; /* Darker gray for download button */
+            color: #ffffff;
+        }
+        
+        .download-button:hover {
+            background-color: #374151;
+        }
+        
+        /* Utility for citation removal: do not include any text here */
+        .hidden-citation {
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="report-container">
+        <div class="report-header">
+            <h1>Nordic Nest Stockist Performance Report</h1>
+        </div>
+        
+        <div class="section">
+            <h2>Executive Summary</h2>
+            <p>Nordic Nest (nordicnest.fi) is a significant retail partner, listing <span class="highlight">382 Marimekko products</span>. Their strategy is marked by aggressive pricing, with an average discount of <span class="negative">22.7%</span> below Marimekko's direct pricing, making products highly accessible to Finnish consumers.</p>
+            <p>While the strategy drives volume in mid-market price ranges (<span class="positive">20-100 EUR</span>) with excellent stock rates (<span class="positive">76-78%</span>), it poses challenges. Notably, the premium <span class="highlight">500+ EUR</span> category and high-value categories like <span class="highlight">Rugs</span> show poor stock availability, indicating a need for inventory planning improvements.</p>
+        </div>
+        
+        <div class="section key-metrics">
+            <h2>Key Performance Indicators</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Total Products Listed</td>
+                        <td>382 products</td>
+                    </tr>
+                    <tr>
+                        <td>Stock Availability Rate</td>
+                        <td><span class="positive">71.5%</span> (273 products in stock)</td>
+                    </tr>
+                    <tr>
+                        <td>Average Nordic Nest Price</td>
+                        <td>97.75 EUR</td>
+                    </tr>
+                    <tr>
+                        <td>Average Marimekko Direct Price</td>
+                        <td>126.40 EUR</td>
+                    </tr>
+                    <tr>
+                        <td>Average Price Difference</td>
+                        <td><span class="negative">-28.65 EUR</span> (<span class="negative">22.7% discount</span>)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>Pricing Strategy Analysis</h2>
+            <p>Nordic Nest maintains a consistently aggressive pricing stance:</p>
+            <ul class="list-style">
+                <li><span class="negative">89.8%</span> of products (334 items) are priced <span class="negative">below</span> Marimekko direct prices.</li>
+                <li>Only 10.2% of products (38 items) are priced above Marimekko direct prices.</li>
+                <li>The price range for listed products spans from 3.90 EUR to 2,125.00 EUR.</li>
+                <li>Paper Napkins is the only category where Nordic Nest prices higher (+29% vs. direct).</li>
+            </ul>
+        </div>
+        
+        <div class="section category-table">
+            <h2>Category Performance Breakdown</h2>
+            <h3>Top Categories by Volume</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Category</th>
+                        <th>Products</th>
+                        <th>In Stock %</th>
+                        <th>Avg. Discount %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Plates</td>
+                        <td>56</td>
+                        <td><span class="positive">80.4%</span></td>
+                        <td>34.2%</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Mugs</td>
+                        <td>42</td>
+                        <td><span class="positive">83.3%</span></td>
+                        <td>32.8%</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Bowls</td>
+                        <td>26</td>
+                        <td><span class="positive">73.1%</span></td>
+                        <td>34.8%</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Rugs</td>
+                        <td>22</td>
+                        <td><span class="negative">9.1%</span></td>
+                        <td>16.8%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3>Notable Insights</h3>
+            <ul class="list-style">
+                <li>Tableware categories (Plates, Mugs, Bowls) show <span class="positive">excellent stock availability</span> (73-83%) with consistent discount rates (32-35%).</li>
+                <li>Premium categories like Rugs face significant <span class="negative">stock challenges</span> (9.1% availability) but maintain smaller discount margins (16.8%).</li>
+            </ul>
+        </div>
+        
+        <div class="section distribution-table">
+            <h2>Product Distribution & Stock Availability by Price Range</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Price Range</th>
+                        <th>Total Products</th>
+                        <th>Products In Stock</th>
+                        <th>Stock %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Under 20 EUR</td>
+                        <td>157</td>
+                        <td>120</td>
+                        <td class="percentage">76.4%</td>
+                    </tr>
+                    <tr>
+                        <td>20-50 EUR</td>
+                        <td>124</td>
+                        <td>94</td>
+                        <td class="percentage">75.8%</td>
+                    </tr>
+                    <tr>
+                        <td>50-100 EUR</td>
+                        <td>58</td>
+                        <td>42</td>
+                        <td class="percentage">72.4%</td>
+                    </tr>
+                    <tr>
+                        <td>100-200 EUR</td>
+                        <td>25</td>
+                        <td>15</td>
+                        <td class="percentage">60.0%</td>
+                    </tr>
+                    <tr>
+                        <td>500+ EUR</td>
+                        <td>21</td>
+                        <td>1</td>
+                        <td class="negative">4.8%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 15px;">The <span class="highlight">20-100 EUR mid-market range</span> shows excellent stock rates (72-76%), but the <span class="highlight">500+ EUR premium category</span> is severely understocked at only <span class="negative">4.8%</span> availability.</p>
+        </div>
+
+        <div class="section">
+            <h2>Strategic Recommendations</h2>
+            <h3>Strengths to Leverage</h3>
+            <ul class="list-style">
+                <li>Strong mid-market presence: Leverage excellent stock rates (76-78%) in the 20-100 EUR range for volume and stability.</li>
+                <li>Volume driver: Nordic Nest's aggressive pricing successfully moves inventory, acting as an effective volume driver.</li>
+                <li>Brand accessibility: The current strategy successfully makes Marimekko accessible to price-conscious Finnish consumers.</li>
+            </ul>
+            
+            <hr style="border: 0; height: 1px; background-color: #374151; margin: 20px 0;">
+            
+            <h3>Areas for Improvement & Action Items</h3>
+            <ul class="list-style">
+                <li><span class="highlight">Premium Product Availability:</span> The most critical area is the stock level for <span class="highlight">500+ EUR products</span> (only 4.8% in stock) and high-value categories like <span class="highlight">Rugs</span> (9.1% in stock).</li>
+                <li><span class="highlight">Action 1 - Inventory Planning:</span> Collaborate with Nordic Nest to improve stock levels on premium categories to capture high-margin sales.</li>
+                <li><span class="highlight">Action 2 - Pricing Review:</span> Evaluate whether current deep discount levels (22.7% avg.) align with Marimekko's long-term brand positioning strategy.</li>
+                <li><span class="highlight">Action 3 - Category Focus:</span> Consider expanding support or promotional focus for high-performing tableware categories (Plates, Mugs, Bowls) to further capitalize on volume and strong stock availability.</li>
+            </ul>
+        </div>
+
+        <div class="cta-section">
+            <h3>Ready to discuss these findings?</h3>
+            <a href="https://meetings-eu1.hubspot.com/daniel-self" class="button blue-button" target="_blank">
+                Book a Meeting
+            </a>
+        </div>
+        
+        <div class="download-button-container">
+            <button class="button download-button" onclick="downloadReport()">
+                Download Report (.html)
+            </button>
+        </div>
+        
+    </div>
+
+    <script>
+        function downloadReport() {
+            // Get the entire HTML content of the document
+            const htmlContent = document.documentElement.outerHTML;
+            const filename = 'Competitive_Analysis_Report.html';
+            
+            // Create a Blob from the HTML content
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            
+            // Create a temporary link element
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = filename;
+            
+            // Programmatically click the link to trigger the download
+            document.body.appendChild(a);
+            a.click();
+            
+            // Clean up the temporary link
+            document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
+        }
+    </script>
+</body>
+</html>
